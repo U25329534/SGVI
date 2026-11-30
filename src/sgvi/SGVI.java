@@ -14,7 +14,14 @@ public class SGVI {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        //aqui debemos escribir codigo
+        //Inserte es codigo para la clase Ventas - Carlos Ferrari
+        Ventas venta = new Ventas(1, "30/11/2026", "Carlos");
+
+        venta.calcularTotal(25.50, 4);
+        venta.mostrarDetalle();
+        
+        //
+       
     }
     
 }
