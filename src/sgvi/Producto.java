@@ -101,8 +101,8 @@ public class Producto {
     }
 
     @Override
-    public String toString() {
-        return "Código: " + codigo + " | Nombre: " + nombre + " | Categoría: " + categoria
+public String toString() {
+        return "Codigo: " + codigo + " | Nombre: " + nombre + " | Categoria: " + categoria
                 + " | Precio: S/ " + String.format("%.2f", precio) + " | Stock: " + stock;
     }
 }
