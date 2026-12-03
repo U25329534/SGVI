@@ -7,25 +7,25 @@ package sgvi;
 import java.util.Scanner;
 
 /**
- * Código desarrollado por Zhaira
- * Módulo: búsqueda de productos por código y validación de stock
+ * Codigo desarrollado por Zhaira
+ * Modulo: busqueda de productos por codigo y validacion de stock
  */
 public class busquedaproducto {
 
-    // Busca un producto por su código.
+    // Busca un producto por su codigo.
     // Devuelve el producto si lo encuentra, o null si no existe.
     public static Producto buscarProducto(Producto[] productos, int cantidadProductos, String codigo) {
         for (int i = 0; i < cantidadProductos; i++) {
-            if (productos[i].getCodigo().equalsIgnoreCase(codigo.trim())) {
+            if (productos[i].getCodigo().equals(codigo.trim().toUpperCase())) {
                 return productos[i];
             }
         }
         return null;
     }
 
-    // Opción 3 del menú: Buscar producto por código
+    // Opcion 3 del menu: Buscar producto por codigo
     public static void opcionBuscarProducto(Producto[] productos, int cantidadProductos, Scanner sc) {
-        System.out.print("Ingrese el código del producto: ");
+        System.out.print("Ingrese el codigo del producto: ");
         String codigo = sc.nextLine();
 
         Producto p = buscarProducto(productos, cantidadProductos, codigo);
@@ -34,12 +34,11 @@ public class busquedaproducto {
             System.out.println("Producto encontrado:");
             System.out.println(p);
         } else {
-            System.out.println("No existe un producto con el código " + codigo);
+            System.out.println("No existe un producto con el codigo " + codigo);
         }
     }
 
-    // Valida que la cantidad sea correcta y que alcance el stock.
-    // Devuelve true si se puede realizar la venta.
+    // Valida la cantidad y el stock disponible.
     public static boolean validarStock(Producto p, int cantidad) {
         if (cantidad <= 0) {
             System.out.println("La cantidad debe ser mayor a 0.");
