@@ -92,4 +92,17 @@ public class Producto {
             throw new IllegalArgumentException("El stock no puede ser negativo.");
         }
     }
+    // Resta stock después de una venta
+    public void disminuirStock(int cantidad) {
+        if (cantidad <= 0 || cantidad > stock) {
+            throw new IllegalArgumentException("Cantidad inválida para disminuir stock.");
+        }
+        this.stock -= cantidad;
+    }
+
+    @Override
+    public String toString() {
+        return "Código: " + codigo + " | Nombre: " + nombre + " | Categoría: " + categoria
+                + " | Precio: S/ " + String.format("%.2f", precio) + " | Stock: " + stock;
+    }
 }
