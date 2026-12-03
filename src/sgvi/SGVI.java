@@ -22,7 +22,51 @@ public class SGVI {
         venta.registrarVenta();
         
         //aqui termina el objeto Ventas
+       /**aqui empieza menu
+ * Código desarrollado por Zhaira
+ * Módulo: desarrollo del Menú
+ */
+       int opcion;
+        do {
+            mostrarMenu();
+            opcion = leerEntero("Seleccione una opción: ");
+
+            switch (opcion) {
+                case 1:
+                    registrarProducto();
+                    break;
+                case 2:
+                    listarProductos();
+                    break;
+                case 3:
+                    busquedaproducto.opcionBuscarProducto(productos, cantidadProductos, sc);
+                    break;
+                case 4:
+                    registrarVenta();
+                    break;
+                case 5:
+                    listarVentas();
+                    break;
+                case 6:
+                    System.out.println("Saliendo del sistema. ¡Hasta pronto!");
+                    break;
+                default:
+                    System.out.println("Opción inválida. Intente de nuevo.");
+            }
+        } while (opcion != 6);
+    }
+
+    static void mostrarMenu() {
+        System.out.println("\n===== TECH STORE PERÚ =====");
+        System.out.println("1. Registrar producto");
+        System.out.println("2. Listar productos");
+        System.out.println("3. Buscar producto");
+        System.out.println("4. Registrar venta");
+        System.out.println("5. Listar ventas");
+        System.out.println("6. Salir");
+    }
+
        
     }
     
-}
+
